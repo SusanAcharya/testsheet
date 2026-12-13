@@ -23,6 +23,13 @@
     try { if (localStorage.getItem(k) === wk) return; localStorage.setItem(k, wk); } catch (e) { return; }
     hit(tag + '-' + wk);
   }
+  // short invite code from a link (?r=abc) so we can count visits per invite, not per person
+  var REF = '';
+  try {
+    var rm = /[?&]r=([a-z0-9]{2,12})\b/i.exec(location.search);
+    if (rm && !localStorage.getItem('ts-ref')) { localStorage.setItem('ts-ref', rm[1].toLowerCase()); hit('ref-' + rm[1].toLowerCase()); }
+    REF = localStorage.getItem('ts-ref') || '';
+  } catch (e) {}
   var page = document.body.getAttribute('data-page') || 'other';
   hit('view-' + page);
   onceAWeek('wk');
@@ -419,7 +426,7 @@
       var url = URL.createObjectURL(blob);
       var a = $('a', { href: url, download: name }); document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
-      hit('pdf-' + schema.id); onceAWeek('wkpdf');
+      hit('pdf-' + schema.id); onceAWeek('wkpdf'); if (REF) hit('refpdf-' + REF);
       try { var n = (+localStorage.getItem('ts-count') || 0) + 1; localStorage.setItem('ts-count', n); if (n === 1) hit('firstpdf'); if (n === 5) hit('fivepdf'); } catch (e) {}
       var done = document.getElementById('done'); if (done) done.hidden = false;
       if (btn) { btn.textContent = 'Downloaded ✓ Download again'; }
