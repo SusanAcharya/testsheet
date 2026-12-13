@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestSheet: free fire alarm and emergency lighting certificates (slides)</title>
+<meta name="description" content="Short slides on TestSheet, a free web tool for BS 5839-1 fire alarm service and BS 5266 emergency lighting certificates.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg">
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --red:#b51c1c; --ink:#1d2330; --mute:#5b6372; --line:#e3e6eb; --bg:#f5f6f8; }
+  * { box-sizing: border-box; }
+  html { background: #dde0e5; }
+  body { margin: 0; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+  .deck { max-width: 1280px; margin: 0 auto; padding: 24px 16px 60px; }
+  .slide { container-type: inline-size; background: #fff; aspect-ratio: 16 / 9; margin: 0 0 24px; border-radius: 10px;
+           box-shadow: 0 2px 10px rgba(0,0,0,.08); overflow: hidden; position: relative; }
+  .in { position: absolute; inset: 0; padding: 5cqw 6cqw 4.5cqw; display: flex; flex-direction: column; font-size: 2.05cqw; line-height: 1.4; }
+  h1 { font-size: 5cqw; line-height: 1.08; margin: 0 0 2cqw; letter-spacing: -.01em; }
+  h2 { font-size: 3.4cqw; line-height: 1.15; margin: 0 0 2.4cqw; }
+  .kick { font-size: 1.35cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--red); margin-bottom: .9cqw; }
+  p { margin: 0 0 1.2cqw; }
+  ul { margin: 0 0 1.2cqw; padding-left: 2.2cqw; }
+  li { margin: 0 0 .8cqw; }
+  .mute { color: var(--mute); }
+  .small { font-size: 1.3cqw; color: var(--mute); }
+  .num { position: absolute; right: 3cqw; bottom: 2.2cqw; font-size: 1.15cqw; color: #9aa1ad; }
+  .logo { display: flex; align-items: center; gap: 1cqw; font-weight: 700; font-size: 2.4cqw; }
+  .logo svg { width: 3.2cqw; height: 3.2cqw; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; flex: 1; }
+  .box { background: var(--bg); border-radius: 1cqw; padding: 2cqw 2.4cqw; }
+  .box h3 { margin: 0 0 1cqw; font-size: 2.1cqw; }
+  /* title */
+  .title { background: var(--red); color: #fff; }
+  .title .logo { color: #fff; font-size: 3cqw; }
+  .title h1 { font-size: 5.6cqw; margin-top: auto; max-width: 80%; }
+  .title .sub { font-size: 2.6cqw; opacity: .92; margin-bottom: auto; }
+  .title .foot { font-size: 1.8cqw; opacity: .95; }
+  .title .foot b { font-weight: 700; }
+  .title .hero { position: absolute; right: 6cqw; top: 6cqw; height: calc(100% - 12cqw); border-radius: 2cqw; border: .5cqw solid #fff; box-shadow: 0 1cqw 3cqw rgba(0,0,0,.25); }
+  .title h1, .title .sub, .title .foot { max-width: 58%; }
+  /* steps */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4cqw; margin-top: 1cqw; }
+  .step { background: var(--bg); border-radius: 1.2cqw; padding: 2.4cqw 2cqw; }
+  .step .n { width: 4cqw; height: 4cqw; border-radius: 50%; background: var(--red); color: #fff; font-weight: 700; font-size: 2.1cqw;
+             display: flex; align-items: center; justify-content: center; margin-bottom: 1.6cqw; }
+  .step b { display: block; font-size: 2.2cqw; margin-bottom: .6cqw; }
+  .step span { color: var(--mute); }
+  /* screenshots */
+  .shots { display: flex; gap: 3cqw; justify-content: center; align-items: flex-start; flex: 1; min-height: 0; }
+  .shots figure { margin: 0; height: 100%; display: flex; flex-direction: column; align-items: center; min-height: 0; }
+  .shots img { height: calc(100% - 3cqw); width: auto; border: 1px solid var(--line); border-radius: 1.2cqw; display: block; }
+  figcaption { font-size: 1.35cqw; color: var(--mute); margin-top: .8cqw; text-align: center; }
+  .shots.pdfs img { border-radius: .4cqw; box-shadow: 0 .3cqw 1.2cqw rgba(0,0,0,.08); }
+  /* table */
+  table { width: 100%; border-collapse: collapse; font-size: 1.65cqw; }
+  th, td { text-align: left; padding: 1cqw 1.2cqw; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--bg); }
+  td.us, th.us { background: #fff1f1; }
+  th.us { color: var(--red); }
+  .price { font-size: 6cqw; font-weight: 800; color: var(--red); line-height: 1; margin: .5cqw 0 1.2cqw; }
+  .price.soft { color: var(--ink); font-size: 3.6cqw; }
+  .ask { font-size: 2.3cqw; }
+  .ask li { margin-bottom: 1.2cqw; }
+  a.go { color: inherit; text-decoration: none; border-bottom: .15cqw solid currentColor; }
+  .pdfbtn { position: fixed; right: 16px; bottom: 16px; background: var(--red); color: #fff; text-decoration: none; font-weight: 600;
+            padding: 10px 16px; border-radius: 8px; font-size: 15px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+  @media screen and (max-width: 760px) {
+    .deck { padding: 12px 10px 70px; }
+    .slide { aspect-ratio: auto; container-type: normal; }
+    .in { position: static; padding: 22px 20px 30px; font-size: 15px; }
+    h1 { font-size: 28px; } h2 { font-size: 22px; } .kick { font-size: 11px; margin-bottom: 6px; }
+    .title .hero { display: none; } .title h1, .title .sub, .title .foot { max-width: none; } .title h1 { font-size: 30px; margin-top: 24px; } .title .sub { font-size: 17px; margin-bottom: 20px; } .title .foot { font-size: 14px; }
+    .logo { font-size: 18px; } .logo svg { width: 24px; height: 24px; } .title .logo { font-size: 20px; }
+    .cols, .steps { display: block; } .cols > *, .step { margin-bottom: 14px; }
+    .step .n { width: 30px; height: 30px; font-size: 15px; } .step b { font-size: 16px; }
+    .shots { flex-wrap: wrap; gap: 12px; } .shots figure { width: 46%; height: auto; } .shots img { width: 100%; height: auto; }
+    figcaption, .small, .num { font-size: 12px; } table { font-size: 12px; display: block; overflow-x: auto; } th, td { padding: 6px; }
+    .price { font-size: 40px; } .price.soft { font-size: 26px; } .ask { font-size: 16px; }
+    .box h3 { font-size: 16px; } .box { padding: 14px; border-radius: 8px; }
+  }
+  @media print {
+    html { background: #fff; }
+    .deck { padding: 0; max-width: none; }
+    .slide { width: 1280px; height: 720px; margin: 0; border-radius: 0; box-shadow: none; break-after: page; }
+    .pdfbtn { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide title"><div class="in">
+  <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fff"/><path d="M9 17l5 5 9-11" stroke="#b51c1c" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>TestSheet</div>
+  <h1>Fire alarm and emergency lighting certificates on a phone</h1>
+  <p class="sub">Free. No signup. Nothing to install.</p>
+  <img class="hero" src="img/phone-checks.jpg" alt="">
+  <p class="foot"><b><a class="go" href="https://susanacharya.github.io/testsheet/">susanacharya.github.io/testsheet</a></b><br>Susan, susanacharya.tech@gmail.com</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <div class="kick">The job</div>
+  <h2>Every service visit ends with a certificate</h2>
+  <div class="cols">
+    <div>
+      <p>For UK fire alarm and emergency lighting engineers that usually means:</p>
+      <ul>
+        <li>a <b>fire alarm inspection and servicing</b> certificate (BS 5839-1)</li>
+        <li>an <b>emergency lighting</b> inspection and test certificate (BS 5266)</li>
+      </ul>
+      <p class="mute">Filled in on site or after, signed, and sent to the customer.</p>
+    </div>
+    <div class="box">
+      <h3>How it gets done today</h3>
+      <ul>
+        <li>Paper certificate pads (NICEIC sells one for fire alarm servicing)</li>
+        <li>A Word or PDF template, typed up back at the office</li>
+        <li>Certificate software on a monthly plan: <b>£18 to £79+ a month</b> for the ones we checked</li>
+      </ul>
+      <p style="margin:0">For a firm with one or two engineers, that's double work or another subscription.</p>
+    </div>
+  </div>
+  <div class="num">2</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <div class="kick">How it works</div>
+  <h2>Done before you leave site</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><b>Open the link</b><span>On a phone or laptop. No account, no app to install.</span></div>
+    <div class="step"><div class="n">2</div><b>Tick the checks</b><span>Big Yes / No / N/A buttons. One tap sets every unanswered check to Yes.</span></div>
+    <div class="step"><div class="n">3</div><b>Both sign</b><span>Engineer and customer sign on screen with a finger.</span></div>
+    <div class="step"><div class="n">4</div><b>Download the PDF</b><span>A tidy A4 certificate, ready to email or print.</span></div>
+  </div>
+  <p class="mute" style="margin-top:auto">Your company details are remembered on the device, so the next job starts half filled in.</p>
+  <div class="num">3</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <div class="kick">On the phone</div>
+  <h2>Built for one hand on a ladder</h2>
+  <div class="shots">
+    <figure><img src="img/phone-home.jpg" alt="Home page on a phone"><figcaption>Pick a certificate</figcaption></figure>
+    <figure><img src="img/phone-form.jpg" alt="Fire alarm certificate form on a phone"><figcaption>Site and system details</figcaption></figure>
+    <figure><img src="img/phone-checks.jpg" alt="Inspection checks with Yes, No, N/A buttons"><figcaption>Checks: one tap each</figcaption></figure>
+  </div>
+  <div class="num">4</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <div class="kick">The output</div>
+  <h2>The certificate the customer gets</h2>
+  <div class="shots pdfs">
+    <figure><img src="img/pdf-fa-1.jpg" alt="Fire alarm certificate PDF, page 1"><figcaption>Fire alarm, page 1 (example data)</figcaption></figure>
+    <figure><img src="img/pdf-fa-2.jpg" alt="Fire alarm certificate PDF, page 2"><figcaption>Fire alarm, page 2</figcaption></figure>
+    <figure><img src="img/pdf-el-2.jpg" alt="Emergency lighting certificate PDF, page 2"><figcaption>Emergency lighting, page 2</figcaption></figure>
+  </div>
+  <div class="num">5</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <div class="kick">What's in it</div>
+  <h2>The details that matter on site</h2>
+  <div class="cols">
+    <ul>
+      <li><b>Fire alarm:</b> system category, panel, inspection checks, devices tested, faults and variations, false alarms.</li>
+      <li><b>Emergency lighting:</b> monthly, annual or periodic test, luminaire schedule with "add 10 rows", duration test results.</li>
+      <li><b>Does the sums:</b> false alarm rate per 100 detectors per year, and the next service date.</li>
+    </ul>
+    <ul>
+      <li><b>Signatures</b> from engineer and customer.</li>
+      <li><b>Private:</b> the form and PDF are made in the browser. Nothing is uploaded to us.</li>
+      <li><b>Saves as you go</b> on the device, so a dropped signal or a closed tab doesn't lose the job.</li>
+    </ul>
+  </div>
+  <div class="num">6</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <div class="kick">How it compares</div>
+  <h2>Free, and nothing to set up</h2>
+  <table>
+    <thead><tr><th></th><th class="us">TestSheet</th><th>Tradecert</th><th>FireCert</th><th>iCertifi Fire</th></tr></thead>
+    <tbody>
+      <tr><td>Price</td><td class="us"><b>Free</b></td><td>From £18/month</td><td>From £79/month</td><td>App; £399.99 enterprise subscription listed</td></tr>
+      <tr><td>To start</td><td class="us">Open a link</td><td>Account (free trial)</td><td>Account</td><td>App install</td></tr>
+      <tr><td>Certificates</td><td class="us">Fire alarm service, emergency lighting</td><td>Many trades</td><td>Many fire types</td><td>Fire alarm and emergency lighting</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:2cqw"><b>Where the paid tools are ahead:</b> more certificate types, and records kept over time. We're not trying to match them on features. We want to be the quickest way to do these two certificates.</p>
+  <p class="small" style="margin-top:auto">Prices as listed on 14 Dec 2026: Tradecert and FireCert from their Capterra UK listings (FireCert's own pricing page also shows £79 as its lowest plan), iCertifi from its Apple App Store listing.</p>
+  <div class="num">7</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <div class="kick">Price</div>
+  <h2>Free to use. It stays free.</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>Free</h3>
+      <div class="price">£0</div>
+      <p style="margin:0">Both certificates, signatures and PDF download. No signup, no card, no limit on certificates.</p>
+    </div>
+    <div class="box">
+      <h3>Pro, later</h3>
+      <div class="price soft">about £9 to £19 a month</div>
+      <p>Saved customers and sites, next-service reminder emails, your logo on the certificate, team accounts, certificate history.</p>
+      <p class="mute" style="margin:0">Not built yet. What engineers ask for decides what gets built first.</p>
+    </div>
+  </div>
+  <div class="num">8</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <div class="kick">Where it stands</div>
+  <h2>It's new, and I'd like your honest view</h2>
+  <div class="cols">
+    <ul class="ask">
+      <li>Live now, both certificates working on phone and laptop.</li>
+      <li>You'd be one of the first firms to use it.</li>
+      <li><b>Try it on your next service visit.</b></li>
+      <li><b>Tell me what's missing</b>, or what would stop your engineers using it.</li>
+    </ul>
+    <div class="box" style="align-self:start">
+      <h3>Contact</h3>
+      <p>Susan<br>susanacharya.tech@gmail.com</p>
+      <p style="margin:0"><b><a class="go" href="https://susanacharya.github.io/testsheet/">susanacharya.github.io/testsheet</a></b></p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:auto">TestSheet is our own form and wording. It is not the BSI model certificate and is not endorsed by BSI, the FIA or BAFE. The engineer who signs it is responsible for meeting the current standard and any certification scheme they belong to.</p>
+  <div class="num">9</div>
+</div></section>
+
+</div>
+<a class="pdfbtn" href="TestSheet-slides.pdf" download>Download PDF</a>
+<script>
+  (function () {
+    if (/^(localhost|127\.|\[::1\])/.test(location.hostname) || /[?&]notrack\b/.test(location.search)) return;
+    var ns = 'https://abacus.jasoncameron.dev/hit/testsheet-uk/';
+    function hit(k) { try { fetch(ns + k, { keepalive: true, mode: 'cors' }).catch(function () {}); } catch (e) {} }
+    hit('view-deck');
+    var m = /[?&]r=([a-z0-9]{2,12})\b/i.exec(location.search);
+    if (m) { hit('deckref-' + m[1].toLowerCase());
+      Array.prototype.forEach.call(document.querySelectorAll('a.go'), function (a) { a.href += '?r=' + m[1].toLowerCase(); }); }
+  })();
+</script>
+</body>
+</html>
